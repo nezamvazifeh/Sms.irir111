@@ -209,9 +209,9 @@ html[data-theme=light] body{background:radial-gradient(70% 40% at 100% 0%,#fbf5e
   <main>
     <div class="notebar hide" id="noteBar"></div>
     <div class="keybox hide" id="keyBox">
-      <input id="key" type="password" dir="ltr" placeholder="کلید API سایت sms.ir">
+      <input id="key" type="password" dir="ltr" placeholder="کلید API سایت">
       <button id="saveKey">ذخیره</button>
-      <details class="ltpl"><summary>➕ افزودن قالب جدید (متن را از پنل sms.ir کپی کن)</summary>
+      <details class="ltpl"><summary>➕ افزودن قالب جدید (متن را از پنل کپی کن)</summary>
         <input id="ltCode" inputmode="numeric" placeholder="کد قالب" dir="ltr">
         <input id="ltTitle" placeholder="عنوان دکمه">
         <textarea id="ltRaw" rows="4" placeholder="متن قالب دقیقاً همان‌طور که در پنل sms.ir است (با #NAME# و …)"></textarea>
@@ -296,7 +296,7 @@ let tt;
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),3500);}
 function msg(t,c){const o=$("out");if(c==="err"){o.style.display="none";errToast(t);return;}o.textContent=t;o.className="msg "+c;o.style.display="block";}
 
-// ===== کلید API سایت sms.ir (پشت علامت آچار) =====
+// ===== کلید API سایت (پشت علامت آچار) =====
 try{localStorage.removeItem("smsd_key")}catch(e){}
 $("key").value=ls.g("smsd_token","");
 const sk=()=>ls.s("smsd_token",tokenVal());
@@ -304,7 +304,7 @@ const sk=()=>ls.s("smsd_token",tokenVal());
 window.addEventListener("pagehide",sk);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 $("wrench").onclick=()=>$("keyBox").classList.toggle("hide");
-$("saveKey").onclick=()=>{if(!tokenVal())return toast("کلید API سایت sms.ir را وارد کن");sk();$("keyBox").classList.add("hide");toast("💾 ذخیره شد");loadMe();loadTpls();};
+$("saveKey").onclick=()=>{if(!tokenVal())return toast("کلید API سایت را وارد کن");sk();$("keyBox").classList.add("hide");toast("💾 ذخیره شد");loadMe();loadTpls();};
 
 // ===== انتخاب قالب =====
 const BASE=T.map(x=>({...x}));
@@ -433,7 +433,7 @@ function burst(){const r=$("send").getBoundingClientRect(),x=r.left+r.width/2,y=
 $("send").onclick=async()=>{
   const key=tokenVal(),t=T[sel],mobile=cleanMobile($("mobile").value);
   if(WORKER.includes("YOUR-WORKER"))return msg("آدرس Worker هنوز داخل فایل تنظیم نشده","err");
-  if(!key){$("keyBox").classList.remove("hide");return msg("کلید API سایت sms.ir را از علامت 🔧 بالای صفحه وارد کن","err");}
+  if(!key){$("keyBox").classList.remove("hide");return msg("کلید API سایت را از علامت 🔧 بالای صفحه وارد کن","err");}
   if(!/^09\d{9}$/.test(mobile)){shake($("mobile"));return msg("شماره موبایل معتبر نیست","err");}
   const spans=[...box.querySelectorAll(".f")];
   const empty=spans.filter(x=>!x.value.trim());
@@ -453,7 +453,8 @@ $("send").onclick=async()=>{
   if(t.swap!==false&&parameters.some(p=>p.name==="GENDER")&&parameters.some(p=>p.name==="NAME"))
     parameters.forEach(p=>{if(p.name==="GENDER")p.name="NAME";else if(p.name==="NAME")p.name="GENDER";});
   $("send").disabled=true;$("send").classList.add("busy");msg("در حال ارسال...","ok");
-  // هر ارسال یک شناسه یکتا دارد؛ اگر اتصال قطع شد و دوباره امتحان شود، قبل از ارسال دوباره، تاریخچه یا پنل sms.ir را چک کن تا پیامک دوبار نرود
+  // هر ارسال یک شناسه یکتا دارد؛ اگر اتصال قطع شد و دوباره امتحان شود، قبل از ارسال دوباره، تاریخچه یا پنل 
+  را چک کن تا پیامک دوبار نرود
   const sig=JSON.stringify([t.code,mobile,parameters]);
   if(!pend||pend.sig!==sig||Date.now()-pend.t>120000)pend={sig,t:Date.now(),rid:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+"-"+Math.random().toString(36).slice(2))};
   try{
@@ -480,7 +481,7 @@ $("send").onclick=async()=>{
       try{box.animate([{transform:"none",opacity:1},{transform:"translateY(-70px) scale(.94)",opacity:0}],{duration:420,easing:"cubic-bezier(.5,0,.8,.4)"}).finished.then(renderText,renderText);}catch(e){renderText();}
     }else{msg("❌ خطا: "+(d.message||r.status),"err");
       if([400,402,403].includes(r.status)&&d.message)glassAlert("پیامک ارسال نشد",d.message);
-      else if(r.status>=500)glassAlert("ارتباط ناپایدار است","جواب نیامد. لطفاً دوباره «ارسال» را بزنید؛ قبل از ارسال دوباره، تاریخچه یا پنل sms.ir را چک کن تا پیامک دوبار نرود.");}
+      else if(r.status>=500)glassAlert("ارتباط ناپایدار است","جواب نیامد. لطفاً دوباره «ارسال» را بزنید؛ قبل از ارسال دوباره، تاریخچه یا پنل را چک کن تا پیامک دوبار نرود.");}
   }catch(e){msg("❌ ارتباط قطع شد؛ دوباره «ارسال» را بزنید","err");glassAlert("ارتباط قطع شد","یک لحظه اینترنت یا سرور جواب نداد. لطفاً دوباره «ارسال» را بزنید؛ قبل از ارسال دوباره، تاریخچه یا پنل sms.ir را چک کن تا پیامک دوبار نرود.");}
   $("send").disabled=false;$("send").classList.remove("busy");
 };
