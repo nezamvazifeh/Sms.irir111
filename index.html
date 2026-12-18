@@ -432,7 +432,6 @@ function burst(){const r=$("send").getBoundingClientRect(),x=r.left+r.width/2,y=
 // ===== ارسال =====
 $("send").onclick=async()=>{
   const key=tokenVal(),t=T[sel],mobile=cleanMobile($("mobile").value);
-  if(WORKER.includes("YOUR-WORKER"))return msg("آدرس Worker هنوز داخل فایل تنظیم نشده","err");
   if(!key){$("keyBox").classList.remove("hide");return msg("کلید API سایت sms.ir را از علامت 🔧 بالای صفحه وارد کن","err");}
   if(!/^09\d{9}$/.test(mobile)){shake($("mobile"));return msg("شماره موبایل معتبر نیست","err");}
   const spans=[...box.querySelectorAll(".f")];
